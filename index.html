@@ -6,205 +6,271 @@
   <title>Selamat Hari Ibu — Untuk Umi Tercinta</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --bg-outer: #f5efe6;
-      --bg-radial: #fbf8f3;
-      --burgundy: #5c1a2e;
-      --burgundy-light: #7c2a42;
-      --gold: #b89152;
-      --gold-soft: rgba(184, 145, 82, 0.35);
-      --text-main: #2d1f22;
-      --text-muted: #6b5659;
-      --paper: #fffdf9;
+      --emerald-deep: #0c2620;
+      --emerald-mid: #13382f;
+      --emerald-soft: #1d4e42;
+      --gold: #d4af6a;
+      --gold-dark: #a68243;
+      --gold-soft: rgba(212, 175, 106, 0.35);
+      --ivory: #fcf9f2;
+      --ivory-warm: #f4eee1;
+      --text-main: #1f2b27;
+      --text-muted: #5a6964;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
+    html { scroll-behavior: smooth; }
+
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
       background:
-        radial-gradient(circle at top left, rgba(184, 145, 82, 0.14), transparent 45%),
-        radial-gradient(circle at bottom right, rgba(92, 26, 46, 0.08), transparent 45%),
-        linear-gradient(160deg, var(--bg-radial) 0%, var(--bg-outer) 100%);
+        radial-gradient(circle at 20% 20%, rgba(212, 175, 106, 0.14), transparent 40%),
+        radial-gradient(circle at 80% 80%, rgba(29, 78, 66, 0.5), transparent 50%),
+        linear-gradient(155deg, var(--emerald-deep) 0%, #091c17 100%);
       min-height: 100vh;
       color: var(--text-main);
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 32px 16px;
+      padding: 36px 16px;
       overflow-x: hidden;
+      position: relative;
     }
 
-    /* Layar Pembuka (Amplop Minimalis Mewah) */
+    /* Garis progres baca emas di paling atas */
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold), #f3dca8);
+      z-index: 1000;
+      transition: width 0.1s ease-out;
+      display: none;
+    }
+
+    /* Cahaya bintang lembut di latar belakang */
+    .star {
+      position: fixed;
+      background: radial-gradient(circle, rgba(243, 220, 168, 0.9) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      animation: twinkle ease-in-out infinite;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.15; transform: scale(0.8); }
+      50% { opacity: 0.8; transform: scale(1.25); }
+    }
+
+    /* ================= LAYAR PEMBUKA (AMPLOP ZAMRUD) ================= */
     .cover-screen {
-      background: var(--paper);
-      max-width: 460px;
-      width: 100%;
-      padding: 20px;
-      border-radius: 6px;
-      box-shadow:
-        0 30px 70px rgba(45, 31, 34, 0.10),
-        0 4px 14px rgba(45, 31, 34, 0.04);
-      border: 1px solid rgba(184, 145, 82, 0.28);
       position: relative;
       z-index: 10;
-      transition: opacity 0.55s ease, transform 0.55s ease;
+      max-width: 480px;
+      width: 100%;
+      background: linear-gradient(160deg, rgba(20, 56, 47, 0.92), rgba(10, 31, 26, 0.96));
+      backdrop-filter: blur(12px);
+      padding: 20px;
+      border-radius: 8px;
+      border: 1px solid rgba(212, 175, 106, 0.45);
+      box-shadow:
+        0 35px 80px rgba(0, 0, 0, 0.55),
+        inset 0 0 40px rgba(212, 175, 106, 0.06);
+      transition: opacity 0.6s ease, transform 0.6s ease;
     }
 
     .cover-inner {
-      border: 1px solid var(--gold-soft);
-      padding: 52px 28px;
+      border: 1px solid rgba(212, 175, 106, 0.28);
+      padding: 58px 30px;
       text-align: center;
       position: relative;
     }
 
-    .eyebrow {
+    /* Aksen siku emas di keempat sudut */
+    .corner {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-color: var(--gold);
+      border-style: solid;
+      opacity: 0.8;
+    }
+    .corner.tl { top: 10px; left: 10px; border-width: 2px 0 0 2px; }
+    .corner.tr { top: 10px; right: 10px; border-width: 2px 2px 0 0; }
+    .corner.bl { bottom: 10px; left: 10px; border-width: 0 0 2px 2px; }
+    .corner.br { bottom: 10px; right: 10px; border-width: 0 2px 2px 0; }
+
+    .eyebrow-light {
       font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 2.5px;
+      font-weight: 600;
+      letter-spacing: 3px;
       text-transform: uppercase;
       color: var(--gold);
-      margin-bottom: 18px;
+      margin-bottom: 24px;
       display: block;
     }
 
-    .monogram {
-      width: 58px;
-      height: 58px;
-      margin: 0 auto 22px;
-      border: 1.5px solid var(--gold);
+    .seal {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 26px;
       border-radius: 50%;
+      background: linear-gradient(135deg, #e5c687 0%, #b58d46 100%);
       display: flex;
       align-items: center;
       justify-content: center;
       font-family: 'Cormorant Garamond', serif;
-      font-size: 26px;
-      font-weight: 600;
-      color: var(--burgundy);
-      background: rgba(184, 145, 82, 0.06);
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--emerald-deep);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35), inset 0 2px 4px rgba(255, 255, 255, 0.5);
+      animation: floatSeal 3.5s ease-in-out infinite;
+    }
+
+    @keyframes floatSeal {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
     }
 
     .cover-title {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 38px;
+      font-size: 40px;
       font-weight: 600;
-      color: var(--burgundy);
+      color: var(--ivory);
       line-height: 1.15;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .cover-subtitle {
       font-size: 14px;
-      line-height: 1.75;
-      color: var(--text-muted);
-      max-width: 320px;
-      margin: 0 auto 34px;
+      font-weight: 300;
+      line-height: 1.8;
+      color: rgba(252, 249, 242, 0.78);
+      max-width: 330px;
+      margin: 0 auto 38px;
     }
 
     .btn-open {
-      background: var(--burgundy);
-      color: #fffdf9;
-      border: 1px solid var(--burgundy);
-      padding: 14px 36px;
+      background: linear-gradient(135deg, #e5c687, #be9650);
+      color: var(--emerald-deep);
+      border: none;
+      padding: 15px 40px;
+      border-radius: 2px;
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 12.5px;
-      font-weight: 600;
-      letter-spacing: 1.6px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
       text-transform: uppercase;
       cursor: pointer;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
       transition: all 0.3s ease;
     }
 
     .btn-open:hover {
-      background: var(--burgundy-light);
       transform: translateY(-2px);
-      box-shadow: 0 12px 24px rgba(92, 26, 46, 0.22);
+      box-shadow: 0 16px 34px rgba(212, 175, 106, 0.32);
+      filter: brightness(1.06);
     }
 
-    /* Konten Surat Utama */
+    /* ================= HALAMAN SURAT UTAMA ================= */
     .letter-wrapper {
       display: none;
-      max-width: 680px;
+      max-width: 700px;
       width: 100%;
-      background: var(--paper);
+      background: linear-gradient(180deg, var(--ivory) 0%, var(--ivory-warm) 100%);
       padding: 18px;
-      border-radius: 6px;
-      box-shadow:
-        0 30px 80px rgba(45, 31, 34, 0.11),
-        0 4px 16px rgba(45, 31, 34, 0.05);
-      border: 1px solid rgba(184, 145, 82, 0.3);
+      border-radius: 8px;
+      border: 1px solid rgba(212, 175, 106, 0.55);
+      box-shadow: 0 35px 90px rgba(0, 0, 0, 0.55);
       position: relative;
       z-index: 5;
       animation: reveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     @keyframes reveal {
-      from { opacity: 0; transform: translateY(24px); }
-      to { opacity: 1; transform: translateY(0); }
+      from { opacity: 0; transform: translateY(28px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .letter-inner {
       border: 1px solid var(--gold-soft);
-      padding: 48px 42px;
+      padding: 52px 46px;
+      position: relative;
+      background: rgba(255, 255, 255, 0.35);
     }
 
     .doc-header {
       text-align: center;
-      margin-bottom: 36px;
+      margin-bottom: 38px;
+    }
+
+    .eyebrow-dark {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.8px;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 12px;
+      display: block;
     }
 
     .doc-header h1 {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 42px;
-      font-weight: 600;
-      color: var(--burgundy);
+      font-size: 44px;
+      font-weight: 700;
+      color: var(--emerald-deep);
       line-height: 1.15;
       margin-bottom: 10px;
     }
 
     .doc-header .meta {
-      font-size: 13px;
+      font-size: 13.5px;
       color: var(--text-muted);
-      letter-spacing: 0.4px;
+      letter-spacing: 0.3px;
     }
 
     .ornament {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
-      margin-top: 22px;
+      gap: 14px;
+      margin-top: 24px;
     }
 
     .ornament::before, .ornament::after {
       content: "";
-      width: 64px;
+      width: 72px;
       height: 1px;
-      background: var(--gold-soft);
+      background: linear-gradient(90deg, transparent, var(--gold-dark), transparent);
     }
 
     .ornament span {
-      color: var(--gold);
+      color: var(--gold-dark);
       font-size: 14px;
     }
 
     /* Isi Surat */
     .letter-body {
-      font-size: 15px;
-      line-height: 1.9;
+      font-size: 15.2px;
+      line-height: 1.92;
       color: var(--text-main);
     }
 
     .letter-body .salutation {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 22px;
+      font-size: 24px;
       font-style: italic;
       font-weight: 600;
-      color: var(--burgundy);
-      margin-bottom: 22px;
+      color: var(--emerald-mid);
+      margin-bottom: 24px;
     }
 
     .letter-body p {
@@ -213,20 +279,20 @@
     }
 
     .quote-highlight {
-      margin: 28px 0;
-      padding: 20px 24px;
-      border-left: 3px solid var(--gold);
-      background: rgba(184, 145, 82, 0.06);
+      margin: 30px 0;
+      padding: 22px 26px;
+      border-left: 3px solid var(--gold-dark);
+      background: linear-gradient(90deg, rgba(19, 56, 47, 0.06), rgba(212, 175, 106, 0.08));
       font-family: 'Cormorant Garamond', serif;
-      font-size: 20px;
+      font-size: 21px;
       font-style: italic;
-      line-height: 1.6;
-      color: var(--burgundy);
+      line-height: 1.65;
+      color: var(--emerald-deep);
     }
 
     .signature-block {
-      margin-top: 34px;
-      padding-top: 22px;
+      margin-top: 38px;
+      padding-top: 24px;
       border-top: 1px solid var(--gold-soft);
       text-align: right;
     }
@@ -239,27 +305,27 @@
 
     .signature-block .name {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 26px;
-      font-weight: 600;
+      font-size: 28px;
+      font-weight: 700;
       font-style: italic;
-      color: var(--burgundy);
+      color: var(--emerald-deep);
     }
 
-    /* Kartu Doa */
+    /* Bagian Doa Interaktif */
     .wishes-section {
-      margin-top: 38px;
-      padding-top: 28px;
-      border-top: 1px solid rgba(184, 145, 82, 0.22);
+      margin-top: 40px;
+      padding-top: 30px;
+      border-top: 1px dashed rgba(166, 130, 67, 0.38);
     }
 
     .wishes-label {
       text-align: center;
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: 2px;
+      letter-spacing: 2.2px;
       text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 16px;
+      color: var(--gold-dark);
+      margin-bottom: 18px;
     }
 
     .wishes-grid {
@@ -269,104 +335,115 @@
     }
 
     .wish-btn {
-      background: transparent;
+      background: rgba(255, 255, 255, 0.65);
       border: 1px solid var(--gold-soft);
       padding: 14px 10px;
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 12.5px;
       font-weight: 600;
-      letter-spacing: 0.6px;
-      color: var(--burgundy);
+      letter-spacing: 0.7px;
+      color: var(--emerald-deep);
       cursor: pointer;
       transition: all 0.25s ease;
     }
 
     .wish-btn:hover, .wish-btn.active {
-      background: var(--burgundy);
-      border-color: var(--burgundy);
-      color: #fffdf9;
+      background: var(--emerald-mid);
+      border-color: var(--emerald-mid);
+      color: var(--ivory);
+      box-shadow: 0 8px 18px rgba(19, 56, 47, 0.2);
     }
 
     .wish-panel {
       display: none;
-      margin-top: 16px;
-      padding: 18px 20px;
-      background: rgba(92, 26, 46, 0.035);
-      border: 1px solid rgba(184, 145, 82, 0.22);
+      margin-top: 18px;
+      padding: 20px 24px;
+      background: rgba(19, 56, 47, 0.045);
+      border: 1px solid var(--gold-soft);
       font-family: 'Cormorant Garamond', serif;
-      font-size: 18px;
+      font-size: 19px;
       line-height: 1.65;
-      color: var(--text-main);
+      color: var(--emerald-deep);
       text-align: center;
       animation: reveal 0.4s ease forwards;
     }
 
     /* Tombol Peluk Jauh */
     .footer-action {
-      margin-top: 32px;
+      margin-top: 34px;
       text-align: center;
     }
 
-    .btn-outline {
-      background: transparent;
-      color: var(--burgundy);
-      border: 1.5px solid var(--burgundy);
-      padding: 12px 30px;
+    .btn-hug {
+      background: var(--emerald-deep);
+      color: var(--gold);
+      border: 1px solid var(--gold-dark);
+      padding: 14px 34px;
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 1.4px;
+      font-weight: 600;
+      letter-spacing: 1.6px;
       text-transform: uppercase;
       cursor: pointer;
-      transition: all 0.25s ease;
+      transition: all 0.3s ease;
     }
 
-    .btn-outline:hover {
-      background: var(--burgundy);
-      color: #fffdf9;
+    .btn-hug:hover {
+      background: var(--emerald-soft);
+      color: var(--ivory);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(12, 38, 32, 0.22);
     }
 
     .hug-note {
-      margin-top: 10px;
-      font-size: 12px;
+      margin-top: 12px;
+      font-size: 12.5px;
       color: var(--text-muted);
     }
 
-    /* Kelopak Halus */
+    /* Kelopak Emas & Putih */
     .petal {
       position: fixed;
       top: -8vh;
       pointer-events: none;
       z-index: 99;
-      opacity: 0.85;
+      opacity: 0.9;
       animation: fallPetal linear forwards;
     }
 
     @keyframes fallPetal {
       to {
         transform: translateY(112vh) rotate(320deg);
-        opacity: 0.2;
+        opacity: 0.15;
       }
     }
 
-    @media (max-width: 560px) {
-      .letter-inner { padding: 30px 20px; }
-      .doc-header h1 { font-size: 32px; }
+    @media (max-width: 580px) {
+      .letter-inner { padding: 34px 22px; }
+      .doc-header h1 { font-size: 33px; }
       .letter-body p { text-align: left; }
       .wishes-grid { grid-template-columns: 1fr; }
+      .cover-title { font-size: 34px; }
     }
   </style>
 </head>
 <body>
 
+  <div class="progress-bar" id="progressBar"></div>
+
   <!-- 1. Layar Pembuka -->
   <div class="cover-screen" id="coverScreen">
     <div class="cover-inner">
-      <span class="eyebrow">22 Desember • Hari Ibu</span>
-      <div class="monogram">U</div>
+      <div class="corner tl"></div>
+      <div class="corner tr"></div>
+      <div class="corner bl"></div>
+      <div class="corner br"></div>
+
+      <span class="eyebrow-light">22 Desember • Hari Ibu</span>
+      <div class="seal">U</div>
       <h2 class="cover-title">Untuk Umi Tercinta</h2>
       <p class="cover-subtitle">
-        Sebuah surat dan untaian doa dari pondok pesantren, ditulis khusus dengan penuh hormat dan rindu.
+        Sebuah surat dan untaian doa dari pondok pesantren, ditulis khusus dengan penuh hormat, cinta, dan rindu.
       </p>
       <button class="btn-open" onclick="bukaSurat()">Buka Surat</button>
     </div>
@@ -375,8 +452,13 @@
   <!-- 2. Isi Surat Utama -->
   <div class="letter-wrapper" id="letterWrapper">
     <div class="letter-inner">
+      <div class="corner tl"></div>
+      <div class="corner tr"></div>
+      <div class="corner bl"></div>
+      <div class="corner br"></div>
+
       <header class="doc-header">
-        <span class="eyebrow">Edisi Khusus Hari Ibu</span>
+        <span class="eyebrow-dark">Edisi Khusus Hari Ibu</span>
         <h1>Selamat Hari Ibu, Umi</h1>
         <div class="meta">Dari anakmu yang sedang menuntut ilmu di pondok pesantren</div>
         <div class="ornament"><span>✦</span></div>
@@ -405,6 +487,14 @@
           “Setiap kemudahan yang Abang rasakan di pondok hari ini, Abang yakin tidak pernah lepas dari
           doa-doa Umi yang diam-diam Umi langitkan di sepertiga malam.”
         </div>
+
+        <p>
+          Jujur, Umi... di setiap ujian yang Abang hadapi di pondok, ada banyak sekali saat di mana Abang
+          merasa begitu berat dan ingin menyerah. Namun setiap kali pikiran itu datang, Abang selalu teringat
+          betapa kerasnya Umi berjuang di rumah demi membiayai Abang di sini. Rasa lelah Umi yang tidak pernah
+          Umi keluhkan selalu menjadi alasan Abang untuk kembali bangkit, menghapus air mata, dan melanjutkan
+          langkah lagi.
+        </p>
 
         <p>
           Abang tahu, melepas anak jauh dari rumah sama sekali tidak mudah bagi seorang ibu. Abang tahu,
@@ -460,24 +550,48 @@
 
       <!-- Aksi Penutup -->
       <div class="footer-action">
-        <button class="btn-outline" onclick="kirimPeluk()">Kirim Peluk Jauh untuk Umi</button>
+        <button class="btn-hug" onclick="kirimPeluk()">Kirim Peluk Jauh untuk Umi</button>
         <div class="hug-note" id="hugNote">Tekan tombol di atas setiap kali Umi merindukan Abang.</div>
       </div>
     </div>
   </div>
 
   <script>
+    // Membuat efek bintang emas lembut di latar zamrud
+    for (let i = 0; i < 24; i++) {
+      const s = document.createElement('div');
+      s.className = 'star';
+      const size = Math.random() * 5 + 2;
+      s.style.width = size + 'px';
+      s.style.height = size + 'px';
+      s.style.top = Math.random() * 100 + 'vh';
+      s.style.left = Math.random() * 100 + 'vw';
+      s.style.animationDuration = (Math.random() * 3 + 2.5) + 's';
+      s.style.animationDelay = (Math.random() * 4) + 's';
+      document.body.appendChild(s);
+    }
+
     function bukaSurat() {
       const cover = document.getElementById('coverScreen');
       const letter = document.getElementById('letterWrapper');
+      const bar = document.getElementById('progressBar');
       cover.style.opacity = '0';
-      cover.style.transform = 'translateY(-12px)';
+      cover.style.transform = 'scale(0.96)';
       setTimeout(() => {
         cover.style.display = 'none';
         letter.style.display = 'block';
-        jatuhkanKelopak(22);
-      }, 450);
+        bar.style.display = 'block';
+        jatuhkanKelopak(26);
+      }, 480);
     }
+
+    // Update garis progres baca saat di-scroll
+    window.addEventListener('scroll', () => {
+      const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+      const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const progress = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+      document.getElementById('progressBar').style.width = progress + '%';
+    });
 
     const doaList = [
       "“Ya Allah, sehatkanlah badan Umi, kuatkanlah langkahnya, dan jauhkanlah Umi dari segala penyakit serta rasa lelah yang memberatkan.”",
@@ -498,23 +612,23 @@
       pelukCount++;
       document.getElementById('hugNote').textContent =
         `Peluk hangat ke-${pelukCount} dari Abang di pondok telah terkirim untuk Umi.`;
-      jatuhkanKelopak(14);
+      jatuhkanKelopak(16);
     }
 
     function jatuhkanKelopak(jumlah) {
-      const symbols = ['✦', '❀', '✿', '·'];
+      const symbols = ['✦', '❀', '✿', '✧'];
       for (let i = 0; i < jumlah; i++) {
         setTimeout(() => {
           const el = document.createElement('div');
           el.className = 'petal';
           el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
           el.style.left = Math.random() * 100 + 'vw';
-          el.style.color = i % 2 === 0 ? '#b89152' : '#7c2a42';
+          el.style.color = i % 2 === 0 ? '#d4af6a' : '#f4eee1';
           el.style.fontSize = (Math.random() * 10 + 12) + 'px';
           el.style.animationDuration = (Math.random() * 3 + 4) + 's';
           document.body.appendChild(el);
           setTimeout(() => el.remove(), 7500);
-        }, i * 140);
+        }, i * 130);
       }
     }
   </script>
