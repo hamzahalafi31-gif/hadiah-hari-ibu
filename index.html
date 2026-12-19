@@ -55,6 +55,34 @@
       display: none;
     }
 
+    /* Tombol Kontrol Musik Melayang */
+    .music-btn {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 999;
+      background: linear-gradient(135deg, #13382f, #0c2620);
+      color: #d4af6a;
+      border: 1px solid #d4af6a;
+      padding: 10px 18px;
+      border-radius: 99px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+      transition: all 0.25s ease;
+    }
+
+    .music-btn:hover {
+      background: #1d4e42;
+      transform: translateY(-2px);
+    }
+
     /* Cahaya bintang lembut di latar belakang */
     .star {
       position: fixed;
@@ -431,6 +459,12 @@
 
   <div class="progress-bar" id="progressBar"></div>
 
+  <!-- Pemutar Musik Latar -->
+  <audio id="bgMusic" loop>
+    <source src="musik.mp3" type="audio/mpeg">
+  </audio>
+  <button class="music-btn" id="musicBtn" onclick="toggleMusic()">🔊 Musik: Nyala</button>
+
   <!-- 1. Layar Pembuka -->
   <div class="cover-screen" id="coverScreen">
     <div class="cover-inner">
@@ -557,6 +591,9 @@
   </div>
 
   <script>
+    const bgMusic = document.getElementById('bgMusic');
+    const musicBtn = document.getElementById('musicBtn');
+
     // Membuat efek bintang emas lembut di latar zamrud
     for (let i = 0; i < 24; i++) {
       const s = document.createElement('div');
@@ -577,12 +614,28 @@
       const bar = document.getElementById('progressBar');
       cover.style.opacity = '0';
       cover.style.transform = 'scale(0.96)';
+
+      // Putar musik otomatis saat tombol diklik
+      bgMusic.volume = 0.6;
+      bgMusic.play().catch(() => {});
+      musicBtn.style.display = 'inline-flex';
+
       setTimeout(() => {
         cover.style.display = 'none';
         letter.style.display = 'block';
         bar.style.display = 'block';
         jatuhkanKelopak(26);
       }, 480);
+    }
+
+    function toggleMusic() {
+      if (bgMusic.paused) {
+        bgMusic.play();
+        musicBtn.textContent = '🔊 Musik: Nyala';
+      } else {
+        bgMusic.pause();
+        musicBtn.textContent = '🔇 Musik: Mati';
+      }
     }
 
     // Update garis progres baca saat di-scroll
