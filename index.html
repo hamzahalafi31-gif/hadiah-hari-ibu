@@ -13,16 +13,16 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 20px;
+      padding: 30px 16px;
       overflow-x: hidden;
       color: #4a2c38;
     }
     .card {
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(10px);
-      max-width: 440px;
+      max-width: 540px;
       width: 100%;
-      padding: 36px 28px;
+      padding: 36px 26px;
       border-radius: 24px;
       text-align: center;
       box-shadow: 0 18px 40px rgba(214, 104, 138, 0.18);
@@ -47,7 +47,7 @@
     }
     .emoji {
       font-size: 48px;
-      margin: 12px 0;
+      margin: 8px 0 12px;
       display: inline-block;
       animation: float 3s ease-in-out infinite;
     }
@@ -79,25 +79,35 @@
     }
     .message-box {
       display: none;
-      margin-top: 24px;
-      padding: 20px;
+      margin-top: 20px;
+      padding: 24px 22px;
       background: #fff0f5;
       border-radius: 16px;
       border-left: 4px solid #ec407a;
       text-align: left;
-      line-height: 1.7;
+      line-height: 1.8;
       font-size: 14.5px;
+      color: #4a2c38;
       animation: fadeIn 0.6s ease forwards;
+    }
+    .message-box p {
+      margin-bottom: 14px;
+    }
+    .message-box p:last-of-type {
+      margin-bottom: 0;
     }
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
     .signature {
-      margin-top: 16px;
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px dashed rgba(216, 27, 96, 0.25);
       font-weight: 600;
       color: #b02a5b;
       text-align: right;
+      line-height: 1.6;
     }
     .heart {
       position: fixed;
@@ -119,17 +129,51 @@
     <div class="badge">22 Desember • Hari Ibu</div>
     <div class="emoji">💐</div>
     <h1>Selamat Hari Ibu, Umi</h1>
-    <p class="subtitle">Ada pesan kecil yang ingin Abang sampaikan khusus untuk Umi hari ini.</p>
+    <p class="subtitle">Sebuah surat kecil dari pondok, yang Abang tulis khusus untuk Umi tercinta.</p>
     
-    <button id="openBtn" onclick="bukaPesan()">Buka Pesan dari Abang 💌</button>
+    <button id="openBtn" onclick="bukaPesan()">Buka Surat dari Abang 💌</button>
 
     <div class="message-box" id="messageBox">
+      <p><strong>Assalamu’alaikum Warahmatullahi Wabarakatuh, Umi...</strong></p>
+
       <p>
-        Umi, terima kasih atas setiap doa, kesabaran, dan kasih sayang yang tidak pernah habis untuk Abang. 
-        Umi adalah rumah terbaik dan sumber kekuatan terbesar dalam hidup Abang. 
-        Semoga Umi selalu diberi kesehatan, kebahagiaan, dan umur yang berkah.
+        Selamat Hari Ibu untuk wanita paling kuat, paling sabar, dan paling Abang cintai di dunia ini. 
+        Dari balik dinding pondok pesantren yang jauh dari rumah, Abang menulis pesan ini dengan rasa rindu 
+        yang mungkin tidak akan pernah cukup terwakili hanya dengan kata-kata.
       </p>
-      <div class="signature">Dengan penuh cinta,<br>Abang</div>
+
+      <p>
+        Umi, berada jauh di perantauan untuk menuntut ilmu membuat Abang semakin mengerti betapa besar 
+        pengorbanan Umi selama ini. Saat Abang lelah mengaji, lelah menghafal, atau sedang merasa sendiri 
+        di sini, wajah Umi selalu menjadi hal pertama yang terlintas di pikiran. Abang tahu, setiap langkah 
+        dan kemudahan yang Abang rasakan di pondok tidak pernah lepas dari doa-doa Umi yang diam-diam 
+        Umi langitkan di sepertiga malam.
+      </p>
+
+      <p>
+        Terima kasih ya, Umi, karena sudah ikhlas melepas Abang jauh dari rumah demi bekal ilmu dan 
+        masa depan yang lebih baik. Terima kasih sudah selalu menahan rindu tanpa pernah mengeluh, 
+        selalu bekerja keras, dan selalu menyisihkan yang terbaik untuk Abang—bahkan saat Umi sendiri 
+        mungkin sedang lelah.
+      </p>
+
+      <p>
+        Maafkan Abang kalau selama ini masih sering membuat Umi khawatir, belum bisa selalu ada di 
+        samping Umi saat Umi butuh teman bercerita, dan belum bisa membalas sedikit pun kebaikan Umi. 
+        Di sini, Abang terus berusaha sungguh-sungguh agar suatu hari nanti bisa pulang membawa ilmu 
+        yang bermanfaat dan membuat Umi tersenyum bangga.
+      </p>
+
+      <p>
+        Semoga Allah Subhanahu wa Ta’ala selalu menjaga Umi di rumah, melimpahkan kesehatan, melapangkan 
+        rezeki, memanjangkan umur dalam keberkahan, dan membalas setiap tetes lelah serta air mata Umi 
+        dengan surga-Nya kelak. Aamiin ya Rabbal ‘Alamiin.
+      </p>
+
+      <div class="signature">
+        Dengan penuh cinta dan rindu dari pondok,<br>
+        Anakmu, Abang 🤍
+      </div>
     </div>
   </div>
 
@@ -137,7 +181,7 @@
     function bukaPesan() {
       document.getElementById('messageBox').style.display = 'block';
       document.getElementById('openBtn').style.display = 'none';
-      for (let i = 0; i < 20; i++) {
+      for (let i = 0; i < 24; i++) {
         setTimeout(buatHati, i * 150);
       }
     }
