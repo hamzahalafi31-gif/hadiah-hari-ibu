@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Selamat Hari Ibu untuk Umi</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #ffe4ec 0%, #fff5f8 50%, #fde2e4 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      overflow-x: hidden;
+      color: #4a2c38;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      max-width: 440px;
+      width: 100%;
+      padding: 36px 28px;
+      border-radius: 24px;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(214, 104, 138, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      position: relative;
+      z-index: 2;
+    }
+    .badge {
+      display: inline-block;
+      background: #fce4ec;
+      color: #c2185b;
+      padding: 6px 14px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: 28px;
+      color: #b02a5b;
+      margin-bottom: 12px;
+    }
+    .emoji {
+      font-size: 48px;
+      margin: 12px 0;
+      display: inline-block;
+      animation: float 3s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    p.subtitle {
+      font-size: 15px;
+      line-height: 1.6;
+      color: #6d4c59;
+      margin-bottom: 24px;
+    }
+    button {
+      background: linear-gradient(135deg, #ec407a, #d81b60);
+      color: white;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 99px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(216, 27, 96, 0.3);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(216, 27, 96, 0.35);
+    }
+    .message-box {
+      display: none;
+      margin-top: 24px;
+      padding: 20px;
+      background: #fff0f5;
+      border-radius: 16px;
+      border-left: 4px solid #ec407a;
+      text-align: left;
+      line-height: 1.7;
+      font-size: 14.5px;
+      animation: fadeIn 0.6s ease forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .signature {
+      margin-top: 16px;
+      font-weight: 600;
+      color: #b02a5b;
+      text-align: right;
+    }
+    .heart {
+      position: fixed;
+      top: -10vh;
+      font-size: 18px;
+      animation: fall linear forwards;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.7;
+    }
+    @keyframes fall {
+      to { transform: translateY(110vh) rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="badge">22 Desember • Hari Ibu</div>
+    <div class="emoji">💐</div>
+    <h1>Selamat Hari Ibu, Umi</h1>
+    <p class="subtitle">Ada pesan kecil yang ingin Abang sampaikan khusus untuk Umi hari ini.</p>
+    
+    <button id="openBtn" onclick="bukaPesan()">Buka Pesan dari Abang 💌</button>
+
+    <div class="message-box" id="messageBox">
+      <p>
+        Umi, terima kasih atas setiap doa, kesabaran, dan kasih sayang yang tidak pernah habis untuk Abang. 
+        Umi adalah rumah terbaik dan sumber kekuatan terbesar dalam hidup Abang. 
+        Semoga Umi selalu diberi kesehatan, kebahagiaan, dan umur yang berkah.
+      </p>
+      <div class="signature">Dengan penuh cinta,<br>Abang</div>
+    </div>
+  </div>
+
+  <script>
+    function bukaPesan() {
+      document.getElementById('messageBox').style.display = 'block';
+      document.getElementById('openBtn').style.display = 'none';
+      for (let i = 0; i < 20; i++) {
+        setTimeout(buatHati, i * 150);
+      }
+    }
+
+    function buatHati() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      const icons = ['🌸', '💗', '🌷', '✨'];
+      heart.innerText = icons[Math.floor(Math.random() * icons.length)];
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }
+  </script>
+
+</body>
+</html>
