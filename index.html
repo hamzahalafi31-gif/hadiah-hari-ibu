@@ -10,18 +10,18 @@
 
   <style>
     :root {
-      --blue-deep: #061224;
-      --blue-mid: #0f2547;
-      --blue-soft: #1d447d;
-      --silver: #d4e0f0;
-      --silver-light: #eef4fc;
+      --blue-deep: #050f21;
+      --blue-mid: #0d2142;
+      --blue-card: rgba(10, 26, 54, 0.84);
+      --blue-soft: #1e427c;
       --accent-blue: #60a5fa;
+      --accent-ice: #93c5fd;
       --gold-soft: #e2c792;
       --gold-glow: rgba(226, 199, 146, 0.45);
-      --ivory: #f8fbff;
-      --ivory-warm: #edf3fa;
-      --text-main: #1b283b;
-      --text-muted: #566882;
+      --text-bright: #f0f6ff;
+      --text-body: #d3e1f5;
+      --text-muted: #8ea7cc;
+      --border-sapphire: rgba(147, 197, 253, 0.34);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -30,11 +30,11 @@
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
       background:
-        radial-gradient(circle at 18% 20%, rgba(59, 130, 246, 0.22), transparent 45%),
-        radial-gradient(circle at 82% 80%, rgba(29, 68, 125, 0.6), transparent 52%),
-        linear-gradient(155deg, var(--blue-deep) 0%, #040b17 100%);
+        radial-gradient(circle at 18% 18%, rgba(59, 130, 246, 0.25), transparent 45%),
+        radial-gradient(circle at 82% 82%, rgba(30, 66, 124, 0.65), transparent 52%),
+        linear-gradient(155deg, var(--blue-deep) 0%, #030914 100%);
       min-height: 100vh;
-      color: var(--text-main);
+      color: var(--text-body);
       display: flex;
       justify-content: center;
       align-items: center;
@@ -43,32 +43,32 @@
       position: relative;
     }
 
-    /* ========== EFEK CAHAYA AURORA BIRU ========== */
+    /* ========== CAHAYA AURORA BIRU ========== */
     .orb {
       position: fixed;
       border-radius: 50%;
-      filter: blur(95px);
+      filter: blur(100px);
       pointer-events: none;
       z-index: 0;
-      opacity: 0.28;
+      opacity: 0.26;
       animation: floatOrb 16s ease-in-out infinite alternate;
     }
     .orb-1 {
-      width: 460px; height: 460px;
+      width: 480px; height: 480px;
       background: #2563eb;
-      top: -120px; left: -120px;
+      top: -130px; left: -120px;
     }
     .orb-2 {
-      width: 420px; height: 420px;
+      width: 440px; height: 440px;
       background: #38bdf8;
       bottom: -140px; right: -100px;
       animation-delay: -6s;
       opacity: 0.2;
     }
     .orb-3 {
-      width: 300px; height: 300px;
+      width: 320px; height: 320px;
       background: var(--gold-soft);
-      top: 40%; left: 55%;
+      top: 42%; left: 55%;
       opacity: 0.1;
       animation-delay: -10s;
     }
@@ -79,6 +79,40 @@
       100% { transform: translate(-30px, 50px) scale(0.95); }
     }
 
+    /* ========== BINTANG & BINTANG JATUH ========== */
+    .star {
+      position: fixed;
+      background: radial-gradient(circle, rgba(219, 234, 254, 0.95) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      animation: twinkle ease-in-out infinite;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.12; transform: scale(0.7); }
+      50% { opacity: 0.92; transform: scale(1.35); }
+    }
+
+    .shooting-star {
+      position: fixed;
+      width: 110px;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(224,242,254,0.95), rgba(96,165,250,0.4), transparent);
+      border-radius: 99px;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0;
+      transform: rotate(-35deg);
+      animation: shoot 1.4s ease-out forwards;
+    }
+
+    @keyframes shoot {
+      0% { opacity: 0; transform: translate(0, 0) rotate(-35deg) scaleX(0.4); }
+      15% { opacity: 0.9; }
+      100% { opacity: 0; transform: translate(-380px, 260px) rotate(-35deg) scaleX(1.2); }
+    }
+
     /* ========== GARIS PROGRES BACA ========== */
     .progress-bar {
       position: fixed;
@@ -87,7 +121,7 @@
       height: 3.5px;
       width: 0%;
       background: linear-gradient(90deg, #3b82f6, #93c5fd, var(--gold-soft));
-      box-shadow: 0 0 12px rgba(147, 197, 253, 0.8);
+      box-shadow: 0 0 12px rgba(147, 197, 253, 0.85);
       z-index: 1000;
       transition: width 0.1s ease-out;
       display: none;
@@ -99,10 +133,10 @@
       bottom: 22px;
       right: 22px;
       z-index: 999;
-      background: linear-gradient(135deg, rgba(15, 37, 71, 0.92), rgba(6, 18, 36, 0.95));
+      background: rgba(10, 26, 54, 0.9);
       backdrop-filter: blur(12px);
-      color: var(--silver-light);
-      border: 1px solid rgba(147, 197, 253, 0.5);
+      color: var(--text-bright);
+      border: 1px solid rgba(147, 197, 253, 0.48);
       padding: 10px 18px;
       border-radius: 99px;
       font-family: 'Plus Jakarta Sans', sans-serif;
@@ -113,7 +147,7 @@
       display: none;
       align-items: center;
       gap: 10px;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.48);
       transition: all 0.25s ease;
     }
 
@@ -138,26 +172,11 @@
     }
     .eq span:nth-child(2) { animation-delay: 0.2s; }
     .eq span:nth-child(3) { animation-delay: 0.4s; }
-    .music-btn.paused .eq span { animation: none; height: 3px; opacity: 0.5; }
+    .music-btn.paused .eq span { animation: none; height: 3px; opacity: 0.45; }
 
     @keyframes eqBounce {
       0%, 100% { height: 4px; }
       50% { height: 12px; }
-    }
-
-    /* ========== BINTANG BERKILAU ========== */
-    .star {
-      position: fixed;
-      background: radial-gradient(circle, rgba(219, 234, 254, 0.95) 0%, transparent 70%);
-      border-radius: 50%;
-      pointer-events: none;
-      z-index: 0;
-      animation: twinkle ease-in-out infinite;
-    }
-
-    @keyframes twinkle {
-      0%, 100% { opacity: 0.12; transform: scale(0.7); }
-      50% { opacity: 0.9; transform: scale(1.35); }
     }
 
     /* ================= 1. LAYAR PEMBUKA ================= */
@@ -166,30 +185,31 @@
       z-index: 10;
       max-width: 490px;
       width: 100%;
-      background: linear-gradient(160deg, rgba(15, 37, 71, 0.88), rgba(6, 18, 36, 0.94));
-      backdrop-filter: blur(18px);
+      background: var(--blue-card);
+      backdrop-filter: blur(20px);
       padding: 18px;
-      border-radius: 14px;
-      border: 1px solid rgba(147, 197, 253, 0.42);
+      border-radius: 18px;
+      border: 1px solid var(--border-sapphire);
       box-shadow:
-        0 40px 95px rgba(0, 0, 0, 0.65),
-        0 0 40px rgba(59, 130, 246, 0.15),
-        inset 0 0 40px rgba(147, 197, 253, 0.08);
-      animation: cardBreath 5s ease-in-out infinite;
+        0 40px 95px rgba(0, 0, 0, 0.7),
+        0 0 40px rgba(59, 130, 246, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      animation: cardBreath 5.2s ease-in-out infinite;
       transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     @keyframes cardBreath {
-      0%, 100% { box-shadow: 0 40px 95px rgba(0,0,0,0.65), 0 0 32px rgba(59,130,246,0.14); }
-      50% { box-shadow: 0 45px 105px rgba(0,0,0,0.7), 0 0 55px rgba(96,165,250,0.28); }
+      0%, 100% { box-shadow: 0 40px 95px rgba(0,0,0,0.7), 0 0 32px rgba(59,130,246,0.14); }
+      50% { box-shadow: 0 45px 105px rgba(0,0,0,0.75), 0 0 56px rgba(96,165,250,0.28); }
     }
 
     .cover-inner {
-      border: 1px solid rgba(212, 224, 240, 0.22);
-      border-radius: 10px;
+      border: 1px solid rgba(147, 197, 253, 0.16);
+      border-radius: 12px;
       padding: 58px 30px;
       text-align: center;
       position: relative;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.025), rgba(3, 9, 20, 0.25));
     }
 
     .corner {
@@ -198,12 +218,12 @@
       height: 20px;
       border-color: var(--gold-soft);
       border-style: solid;
-      opacity: 0.85;
+      opacity: 0.78;
     }
-    .corner.tl { top: 12px; left: 12px; border-width: 2px 0 0 2px; }
-    .corner.tr { top: 12px; right: 12px; border-width: 2px 2px 0 0; }
-    .corner.bl { bottom: 12px; left: 12px; border-width: 0 0 2px 2px; }
-    .corner.br { bottom: 12px; right: 12px; border-width: 0 2px 2px 0; }
+    .corner.tl { top: 12px; left: 12px; border-width: 1.5px 0 0 1.5px; }
+    .corner.tr { top: 12px; right: 12px; border-width: 1.5px 1.5px 0 0; }
+    .corner.bl { bottom: 12px; left: 12px; border-width: 0 0 1.5px 1.5px; }
+    .corner.br { bottom: 12px; right: 12px; border-width: 0 1.5px 1.5px 0; }
 
     .eyebrow-light {
       font-size: 11px;
@@ -230,7 +250,7 @@
       position: absolute;
       inset: 0;
       border-radius: 50%;
-      border: 1px dashed rgba(226, 199, 146, 0.6);
+      border: 1px dashed rgba(226, 199, 146, 0.65);
       animation: spinSlow 14s linear infinite;
     }
 
@@ -251,7 +271,7 @@
       font-size: 34px;
       font-weight: 700;
       color: var(--blue-deep);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4), 0 0 24px var(--gold-glow), inset 0 2px 4px rgba(255, 255, 255, 0.6);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), 0 0 24px var(--gold-glow), inset 0 2px 4px rgba(255, 255, 255, 0.6);
       animation: pulseSeal 3.2s ease-in-out infinite;
     }
 
@@ -264,7 +284,7 @@
       font-family: 'Cormorant Garamond', serif;
       font-size: 40px;
       font-weight: 600;
-      color: var(--ivory);
+      color: var(--text-bright);
       line-height: 1.16;
       margin-bottom: 14px;
     }
@@ -273,12 +293,12 @@
       font-size: 14px;
       font-weight: 300;
       line-height: 1.8;
-      color: rgba(238, 244, 252, 0.8);
+      color: var(--text-muted);
       max-width: 345px;
       margin: 0 auto 38px;
     }
 
-    /* Tombol Buka dengan efek Shimmer kilau */
+    /* Tombol Buka dengan efek Shimmer */
     .btn-open {
       position: relative;
       overflow: hidden;
@@ -319,19 +339,23 @@
       box-shadow: 0 18px 38px rgba(96, 165, 250, 0.55);
     }
 
-    /* ================= 2. HALAMAN SURAT UTAMA ================= */
+    /* ================= 2. KERTAS SURAT ROYAL SAPPHIRE GLASS ================= */
     .letter-wrapper {
       display: none;
       max-width: 720px;
       width: 100%;
-      background: linear-gradient(180deg, var(--ivory) 0%, var(--ivory-warm) 100%);
+      background: var(--blue-card);
+      backdrop-filter: blur(22px);
       padding: 18px;
-      border-radius: 14px;
-      border: 1px solid rgba(147, 197, 253, 0.72);
-      box-shadow: 0 40px 100px rgba(0, 0, 0, 0.62);
+      border-radius: 20px;
+      border: 1px solid var(--border-sapphire);
+      box-shadow:
+        0 40px 100px rgba(0, 0, 0, 0.72),
+        0 0 42px rgba(59, 130, 246, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
       position: relative;
       z-index: 5;
-      animation: revealLetter 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: revealLetter 1s cubic-bezier(0.22, 1, 0.36, 1) forwards, cardBreath 6s ease-in-out infinite 1s;
     }
 
     @keyframes revealLetter {
@@ -340,11 +364,11 @@
     }
 
     .letter-inner {
-      border: 1px solid rgba(29, 68, 125, 0.22);
-      border-radius: 10px;
+      border: 1px solid rgba(147, 197, 253, 0.16);
+      border-radius: 14px;
       padding: 56px 48px;
       position: relative;
-      background: rgba(255, 255, 255, 0.62);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.025), rgba(3, 9, 20, 0.3));
     }
 
     .doc-header {
@@ -357,17 +381,17 @@
       font-weight: 700;
       letter-spacing: 3px;
       text-transform: uppercase;
-      color: var(--blue-soft);
+      color: var(--gold-soft);
       margin-bottom: 12px;
       display: block;
     }
 
     .doc-header h1 {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 42px;
+      font-size: 44px;
       font-weight: 700;
-      color: var(--blue-deep);
-      line-height: 1.16;
+      color: var(--text-bright);
+      line-height: 1.15;
       margin-bottom: 10px;
     }
 
@@ -387,22 +411,22 @@
 
     .ornament::before, .ornament::after {
       content: "";
-      width: 78px;
+      width: 82px;
       height: 1px;
-      background: linear-gradient(90deg, transparent, var(--blue-soft), transparent);
+      background: linear-gradient(90deg, transparent, var(--accent-ice), transparent);
     }
 
     .ornament span {
-      color: #c8a86b;
+      color: var(--gold-soft);
       font-size: 15px;
-      animation: pulseSeal 2.6s ease-in-out infinite;
+      animation: twinkle 2.4s ease-in-out infinite;
     }
 
     /* Animasi Scroll Reveal untuk paragraf */
     .reveal-item {
       opacity: 0;
       transform: translateY(22px);
-      transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .reveal-item.visible {
       opacity: 1;
@@ -412,8 +436,8 @@
     /* Isi Surat */
     .letter-body {
       font-size: 15.2px;
-      line-height: 1.96;
-      color: var(--text-main);
+      line-height: 1.98;
+      color: var(--text-body);
     }
 
     .letter-body .salutation {
@@ -421,33 +445,34 @@
       font-size: 25px;
       font-style: italic;
       font-weight: 600;
-      color: var(--blue-mid);
+      color: var(--accent-ice);
       margin-bottom: 24px;
+      text-align: left;
     }
 
     .letter-body p {
-      margin-bottom: 19px;
+      margin-bottom: 20px;
       text-align: justify;
     }
 
     .quote-highlight {
-      margin: 32px 0;
-      padding: 24px 28px;
-      border-left: 3.5px solid var(--blue-soft);
-      border-radius: 0 10px 10px 0;
-      background: linear-gradient(90deg, rgba(29, 68, 125, 0.09), rgba(147, 197, 253, 0.16));
+      margin: 34px 0;
+      padding: 26px 30px;
+      border-left: 3.5px solid var(--gold-soft);
+      border-radius: 0 12px 12px 0;
+      background: linear-gradient(90deg, rgba(59, 130, 246, 0.16), rgba(147, 197, 253, 0.05));
       font-family: 'Cormorant Garamond', serif;
       font-size: 21.5px;
       font-style: italic;
       line-height: 1.66;
-      color: var(--blue-deep);
-      box-shadow: 0 8px 20px rgba(29, 68, 125, 0.06);
+      color: var(--text-bright);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.2);
     }
 
     .signature-block {
-      margin-top: 40px;
+      margin-top: 42px;
       padding-top: 24px;
-      border-top: 1px solid rgba(29, 68, 125, 0.2);
+      border-top: 1px solid rgba(147, 197, 253, 0.18);
       text-align: right;
     }
 
@@ -459,27 +484,29 @@
 
     .signature-block .name {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 30px;
+      font-size: 32px;
       font-weight: 700;
       font-style: italic;
-      color: var(--blue-deep);
+      background: linear-gradient(90deg, var(--accent-ice), var(--gold-soft));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     /* Doa Interaktif */
     .wishes-section {
-      margin-top: 42px;
+      margin-top: 44px;
       padding-top: 32px;
-      border-top: 1px dashed rgba(29, 68, 125, 0.28);
+      border-top: 1px dashed rgba(147, 197, 253, 0.26);
     }
 
     .wishes-label {
       text-align: center;
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: 2.4px;
+      letter-spacing: 2.5px;
       text-transform: uppercase;
-      color: var(--blue-soft);
-      margin-bottom: 18px;
+      color: var(--gold-soft);
+      margin-bottom: 20px;
     }
 
     .wishes-grid {
@@ -489,15 +516,15 @@
     }
 
     .wish-btn {
-      background: rgba(255, 255, 255, 0.85);
-      border: 1px solid rgba(29, 68, 125, 0.25);
-      border-radius: 8px;
-      padding: 14px 10px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(147, 197, 253, 0.28);
+      border-radius: 10px;
+      padding: 15px 10px;
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 12.5px;
       font-weight: 600;
       letter-spacing: 0.7px;
-      color: var(--blue-deep);
+      color: var(--text-bright);
       cursor: pointer;
       transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -505,27 +532,27 @@
     .wish-btn:hover {
       transform: translateY(-3px);
       border-color: var(--accent-blue);
-      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.16);
+      box-shadow: 0 8px 20px rgba(59, 130, 246, 0.22);
     }
 
     .wish-btn.active {
-      background: linear-gradient(135deg, var(--blue-mid), var(--blue-soft));
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
       border-color: transparent;
       color: #ffffff;
-      box-shadow: 0 10px 22px rgba(15, 37, 71, 0.28);
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.4);
     }
 
     .wish-panel {
       display: none;
       margin-top: 18px;
       padding: 22px 26px;
-      border-radius: 10px;
-      background: rgba(29, 68, 125, 0.06);
-      border: 1px solid rgba(29, 68, 125, 0.22);
+      border-radius: 12px;
+      background: rgba(59, 130, 246, 0.09);
+      border: 1px solid rgba(147, 197, 253, 0.25);
       font-family: 'Cormorant Garamond', serif;
       font-size: 19.5px;
-      line-height: 1.68;
-      color: var(--blue-deep);
+      line-height: 1.7;
+      color: var(--text-bright);
       text-align: center;
       animation: fadePop 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
@@ -537,31 +564,31 @@
 
     /* Tombol Pelukan */
     .footer-action {
-      margin-top: 36px;
+      margin-top: 38px;
       text-align: center;
     }
 
     .btn-hug {
-      background: linear-gradient(135deg, var(--blue-deep), var(--blue-mid));
-      color: var(--silver-light);
-      border: 1px solid rgba(147, 197, 253, 0.5);
+      background: transparent;
+      color: var(--text-bright);
+      border: 1px solid rgba(147, 197, 253, 0.58);
       border-radius: 99px;
-      padding: 15px 36px;
+      padding: 15px 38px;
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 12px;
       font-weight: 600;
-      letter-spacing: 1.6px;
+      letter-spacing: 1.8px;
       text-transform: uppercase;
       cursor: pointer;
-      box-shadow: 0 10px 24px rgba(6, 18, 36, 0.22);
       transition: all 0.3s ease;
     }
 
     .btn-hug:hover {
-      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      background: linear-gradient(135deg, #2563eb, #3b82f6);
+      border-color: transparent;
       color: #ffffff;
       transform: translateY(-2px) scale(1.03);
-      box-shadow: 0 14px 28px rgba(37, 99, 235, 0.35);
+      box-shadow: 0 14px 30px rgba(37, 99, 235, 0.42);
     }
 
     .btn-hug:active {
@@ -572,7 +599,6 @@
       margin-top: 14px;
       font-size: 13px;
       color: var(--text-muted);
-      transition: all 0.3s ease;
     }
 
     /* Kelopak jatuh */
@@ -581,14 +607,14 @@
       top: -8vh;
       pointer-events: none;
       z-index: 99;
-      opacity: 0.92;
+      opacity: 0.9;
       animation: fallPetal linear forwards;
     }
 
     @keyframes fallPetal {
-      0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0.95; }
+      0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0.92; }
       50% { transform: translateY(55vh) translateX(24px) rotate(160deg); }
-      100% { transform: translateY(112vh) translateX(-18px) rotate(340deg); opacity: 0.1; }
+      100% { transform: translateY(112vh) translateX(-18px) rotate(340deg); opacity: 0.08; }
     }
 
     /* Letusan hati/bintang saat kirim pelukan */
@@ -769,10 +795,10 @@
     const musicText = document.getElementById('musicText');
 
     // Membuat efek bintang berkilau lembut
-    for (let i = 0; i < 36; i++) {
+    for (let i = 0; i < 42; i++) {
       const s = document.createElement('div');
       s.className = 'star';
-      const size = Math.random() * 4.5 + 1.5;
+      const size = Math.random() * 4 + 1.5;
       s.style.width = size + 'px';
       s.style.height = size + 'px';
       s.style.top = Math.random() * 100 + 'vh';
@@ -781,6 +807,16 @@
       s.style.animationDelay = (Math.random() * 4) + 's';
       document.body.appendChild(s);
     }
+
+    // Bintang jatuh lembut sesekali
+    setInterval(() => {
+      const st = document.createElement('div');
+      st.className = 'shooting-star';
+      st.style.top = (Math.random() * 45) + 'vh';
+      st.style.left = (60 + Math.random() * 45) + 'vw';
+      document.body.appendChild(st);
+      setTimeout(() => st.remove(), 1500);
+    }, 5200);
 
     // Observer untuk animasi muncul saat di-scroll
     const observer = new IntersectionObserver((entries) => {
@@ -810,7 +846,6 @@
         bar.style.display = 'block';
         jatuhkanKelopak(32);
 
-        // Aktifkan scroll reveal untuk tiap paragraf
         document.querySelectorAll('.reveal-item').forEach((el, i) => {
           setTimeout(() => observer.observe(el), i * 60);
         });
@@ -847,7 +882,7 @@
       btn.classList.add('active');
       const panel = document.getElementById('wishPanel');
       panel.style.display = 'none';
-      void panel.offsetWidth; // trigger ulang animasi
+      void panel.offsetWidth;
       panel.textContent = doaList[idx];
       panel.style.display = 'block';
     }
